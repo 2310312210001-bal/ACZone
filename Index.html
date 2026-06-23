@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ACZone - Layanan Perbaikan & Perawatan AC</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    
+    <style>
+        /* Reset & Variables */
+        :root {
+            --primary: #00a8ff;
+            --primary-dark: #0097e6;
+            --secondary: #2c3e50;
+            --accent: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --shadow: 0 10px 30px rgba(0,0,0,0.1);
+            --radius: 12px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header / Navbar */
+        .navbar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo i {
+            font-size: 2rem;
+            color: var(--accent);
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .btn-nav {
+            background: var(--primary);
+            color: white !important;
+            padding: 10px 25px;
+            border-radius: 30px;
+            transition: var(--transition);
+        }
+        
+        .btn-nav:hover {
+            background: var(--primary-dark) !important;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, #e8f4fd 0%, #d4ecfb 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        
+        .hero-content h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        
+        .hero-content h1 span {
+            color: var(--primary);
+        }
+        
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin: 30px 0;
+        }
+        
+        .hero-stats div {
+            text-align: center;
+        }
+        
+        .hero-stats .number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .hero-stats .label {
+            font-size: 0.9rem;
+            color: #777;
+        }
+        
+        .hero-image {
+            text-align: center;
+        }
+        
+        .hero-image i {
+            font-size: 15rem;
+            color: var(--primary);
+            opacity: 0.8;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .btn-primary {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1rem;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0,168,255,0.3);
+        }
+        
+        .btn-secondary {
+            display: inline-block;
+            background: white;
+            color: var(--dark);
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--primary);
+            transition: var(--transition);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* Services Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        
+        .section-title span {
+            color: var(--primary);
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-bottom: 4px solid transparent;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom-color: var(--primary);
+        }
+        
+        .service-card i {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .service-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            background: white;
+            border-radius: var(--radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .booking-section h2 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .booking-section p {
+            text-align: center;
+            color: #777;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+        
+        .form-group label .required {
+            color: var(--danger);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: #fafafa;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            outline: none;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(0,168,255,0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 16px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .btn-submit:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        /* Alert */
+        .alert {
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+        
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .about-image {
+            text-align: center;
+        }
+        
+        .about-image i {
+            font-size: 10rem;
+            color: var(--primary);
+            opacity: 0.6;
+        }
+        
+        .about-content h2 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-content h2 span {
+            color: var(--primary);
+        }
+        
+        .about-content p {
+            color: #555;
+            margin-bottom: 15px;
+        }
+        
+        .about-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .about-features li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .about-features i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+        
+        .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .contact-item div p {
+            margin: 0;
+            color: #555;
+        }
+        
+        .contact-item div strong {
+            display: block;
+        }
+        
+        .map-container {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 100%;
+            min-height: 400px;
+            background: #e0e0e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            min-height: 400px;
+            border: 0;
+        }
+        
+        /* Footer */
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 20px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer h4 {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+        
+        .footer p {
+            color: #bbb;
+            font-size: 0.95rem;
+        }
+        
+        .footer ul {
+            list-style: none;
+        }
+        
+        .footer ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer ul a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer ul a:hover {
+            color: var(--primary);
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #444;
+            padding-top: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero-stats {
+                justify-content: center;
+            }
+            .about-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-image i {
+                font-size: 8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 10px;
+            }
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .booking-section {
+                padding: 30px 20px;
+            }
+        }
+        
+        /* Loading Spinner */
+        .spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 0.8s ease infinite;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Toggle Nav Mobile */
+        .nav-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--dark);
+        }
+        
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: block;
+            }
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                padding: 20px 0;
+            }
+            .nav-links.active {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+    <div class="container">
+        <a href="#" class="logo">
+            <i class="fas fa-snowflake"></i>
+            AC<span>Zone</span>
+        </a>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <i class="fas fa-bars"></i>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Layanan</a></li>
+            <li><a href="#about">Tentang</a></li>
+            <li><a href="#booking">Reservasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+            <li><a href="#booking" class="btn-nav"><i class="fas fa-calendar-plus"></i> Pesan Sekarang</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Solusi <span>AC</span> Terbaik untuk <br>Kenyamanan Anda</h1>
+            <p>Layanan perbaikan dan perawatan AC profesional dengan teknisi berpengalaman. Kami hadir untuk memastikan AC Anda selalu dalam kondisi optimal.</p>
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="#booking" class="btn-primary"><i class="fas fa-calendar-check"></i> Reservasi Sekarang</a>
+                <a href="#services" class="btn-secondary">Lihat Layanan</a>
+            </div>
+            <div class="hero-stats">
+                <div>
+                    <div class="number">500+</div>
+                    <div class="label">Pelanggan Puas</div>
+                </div>
+                <div>
+                    <div class="number">98%</div>
+                    <div class="label">Tingkat Kepuasan</div>
+                </div>
+                <div>
+                    <div class="number">24/7</div>
+                    <div class="label">Layanan Darurat</div>
+                </div>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-snowflake"></i>
+        </div>
+    </div>
+</section>
+
+<!-- Services Section -->
+<section class="section" id="services">
+    <div class="container">
+        <h2 class="section-title">Layanan <span>Kami</span></h2>
+        <p class="section-subtitle">Berbagai layanan perbaikan dan perawatan AC untuk kebutuhan Anda</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>Perbaikan AC</h3>
+                <p>Perbaikan semua jenis kerusakan AC, dari kompresor, freon, hingga kebocoran.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hand-sparkles"></i>
+                <h3>Perawatan Rutin</h3>
+                <p>Pembersihan dan perawatan berkala untuk menjaga performa AC tetap prima.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bolt"></i>
+                <h3>Instalasi Baru</h3>
+                <p>Pemasangan AC baru dengan standar profesional dan garansi.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-fan"></i>
+                <h3>Cuci AC</h3>
+                <p>Pencucian AC secara menyeluruh untuk menghilangkan debu dan bakteri.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-syringe"></i>
+                <h3>Isi Freon</h3>
+                <p>Pengisian ulang freon AC dengan kualitas terbaik.</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-clock"></i>
+                <h3>Layanan Darurat</h3>
+                <p>Layanan perbaikan darurat 24 jam untuk situasi mendesak.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about" style="background: white;">
+    <div class="container">
+        <div class="about-grid">
+            <div class="about-image">
+                <i class="fas fa-building"></i>
+            </div>
+            <div class="about-content">
+                <h2>Tentang <span>ACZone</span></h2>
+                <p>ACZone adalah penyedia layanan perbaikan dan perawatan AC yang telah berpengalaman sejak 2018. Kami berkomitmen memberikan solusi terbaik untuk semua masalah AC Anda.</p>
+                <p>Dengan teknisi bersertifikat dan peralatan modern, kami menjamin setiap pekerjaan dilakukan dengan standar kualitas tertinggi.</p>
+                <ul class="about-features">
+                    <li><i class="fas fa-check-circle"></i> Teknisi berpengalaman & bersertifikat</li>
+                    <li><i class="fas fa-check-circle"></i> Garansi pekerjaan 3 bulan</li>
+                    <li><i class="fas fa-check-circle"></i> Harga transparan tanpa biaya tersembunyi</li>
+                    <li><i class="fas fa-check-circle"></i> Layanan cepat & tepat waktu</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Booking Section -->
+<section class="section" id="booking">
+    <div class="container">
+        <h2 class="section-title">Reservasi <span>Layanan</span></h2>
+        <p class="section-subtitle">Isi formulir di bawah ini untuk memesan layanan perbaikan atau perawatan AC</p>
+        
+        <div class="booking-section">
+            <div id="alertContainer"></div>
+            
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="name">Nama Lengkap <span class="required">*</span></label>
+                    <input type="text" id="name" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Alamat Email <span class="required">*</span></label>
+                    <input type="email" id="email" class="form-control" placeholder="Masukkan alamat email Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Nomor Telepon <span class="required">*</span></label>
+                    <input type="tel" id="phone" class="form-control" placeholder="Masukkan nomor telepon aktif" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="service">Jenis Layanan <span class="required">*</span></label>
+                        <select id="service" class="form-control" required>
+                            <option value="">Pilih Layanan</option>
+                            <option value="Perbaikan AC">Perbaikan AC</option>
+                            <option value="Perawatan Rutin">Perawatan Rutin</option>
+                            <option value="Instalasi Baru">Instalasi Baru</option>
+                            <option value="Cuci AC">Cuci AC</option>
+                            <option value="Isi Freon">Isi Freon</option>
+                            <option value="Layanan Darurat">Layanan Darurat</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Tanggal Kunjungan <span class="required">*</span></label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="time">Waktu Kunjungan <span class="required">*</span></label>
+                    <input type="time" id="time" class="form-control" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">Alamat Lengkap <span class="required">*</span></label>
+                    <input type="text" id="address" class="form-control" placeholder="Masukkan alamat lengkap Anda" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes">Catatan Tambahan</label>
+                    <textarea id="notes" class="form-control" rows="3" placeholder="Deskripsi masalah atau permintaan khusus" style="resize: vertical;"></textarea>
+                </div>
+                
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fas fa-paper-plane"></i> Kirim Reservasi
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Contact Section -->
+<section class="section" id="contact" style="background: white;">
+    <div class="container">
+        <h2 class="section-title">Hubungi <span>Kami</span></h2>
+        <p class="section-subtitle">Silakan hubungi kami untuk informasi lebih lanjut atau konsultasi gratis</p>
+        
+        <div class="contact-grid">
+            <div class="contact-info">
+                <h3><i class="fas fa-address-card"></i> Informasi Kontak</h3>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <div>
+                        <strong>Alamat</strong>
+                        <p>Jl. Teknologi No. 123, Kota Jakarta Selatan</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Telepon</strong>
+                        <p>(021) 1234-5678</p>
+                        <p>0812-3456-7890</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong>
+                        <p>info@aczone.com</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>Jam Operasional</strong>
+                        <p>Senin - Sabtu: 08:00 - 20:00</p>
+                        <p>Minggu: Tutup (Darurat 24/7)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="map-container">
+                <!-- Google Maps Embed (ganti dengan alamat Anda) -->
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.299590585457!2d106.7969674!3d-6.2118404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f13cb7d22c2b%3A0x5f1279cd34067a30!2sSouth%20Jakarta%2C%20Jakarta!5e0!3m2!1sen!2sid!4v1700000000000" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h4 style="font-size: 1.5rem;"><i class="fas fa-snowflake" style="color: var(--primary);"></i> ACZone</h4>
+                <p>Layanan perbaikan dan perawatan AC profesional dengan teknisi berpengalaman. Kami hadir untuk memastikan kenyamanan Anda.</p>
+            </div>
+            <div>
+                <h4>Layanan</h4>
+                <ul>
+                    <li><a href="#services">Perbaikan AC</a></li>
+                    <li><a href="#services">Perawatan Rutin</a></li>
+                    <li><a href="#services">Instalasi Baru</a></li>
+                    <li><a href="#services">Cuci AC</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Kontak</h4>
+                <ul>
+                    <li><a href="tel:02112345678"><i class="fas fa-phone"></i> (021) 1234-5678</a></li>
+                    <li><a href="mailto:info@aczone.com"><i class="fas fa-envelope"></i> info@aczone.com</a></li>
+                    <li><a href="#"><i class="fab fa-instagram"></i> @aczone</a></li>
+                    <li><a href="#"><i class="fab fa-youtube"></i> ACZone TV</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 ACZone. All rights reserved. Built with <i class="fas fa-heart" style="color: var(--danger);"></i>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ========================================
+    // 1. NAVBAR TOGGLE (Mobile)
+    // ========================================
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    
+    navToggle.addEventListener('click', () => {
+        navLinks.classList.toggle('active');
+    });
+    
+    // Close navbar on link click (mobile)
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+        });
+    });
+
+    // ========================================
+    // 2. SET MIN DATE = TODAY
+    // ========================================
+    const dateInput = document.getElementById('date');
+    const today = new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min', today);
+
+    // ========================================
+    // 3. BOOKING FORM HANDLER (Google Apps Script)
+    // ========================================
+    // GANTI URL_INI dengan URL Web App Google Apps Script Anda
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwDXGGTT5boTjrckGl3AXZVcxkQ0CKVU0Q75n9vnvYWVY7vcR4qefNePEe4PhJr8xhGOg/exec';
+    
+    const bookingForm = document.getElementById('bookingForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const alertContainer = document.getElementById('alertContainer');
+    
+    function showAlert(message, type) {
+        alertContainer.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+            alertContainer.innerHTML = '';
+        }, 5000);
+    }
+    
+    bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        
+        // Disable button
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner"></span> Mengirim...';
+        
+        // Collect data
+        const formData = {
+            name: document.getElementById('name').value.trim(),
+            email: document.getElementById('email').value.trim(),
+            phone: document.getElementById('phone').value.trim(),
+            service: document.getElementById('service').value,
+            date: document.getElementById('date').value,
+            time: document.getElementById('time').value,
+            address: document.getElementById('address').value.trim(),
+            notes: document.getElementById('notes').value.trim()
+        };
+        
+        try {
+            const response = await fetch(SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors', // important for Google Apps Script
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(formData)
+            });
+            
+            // Karena mode no-cors, kita tidak bisa membaca response
+            // Tapi data sudah terkirim ke Google Sheets
+            showAlert('✅ Reservasi berhasil dikirim! Tim kami akan menghubungi Anda segera.', 'success');
+            bookingForm.reset();
+            
+        } catch (error) {
+            console.error('Error:', error);
+            showAlert('❌ Gagal mengirim reservasi. Silakan coba lagi.', 'danger');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Kirim Reservasi';
+        }
+    });
+
+    // ========================================
+    // 4. SMOOTH SCROLL
+    // ========================================
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
